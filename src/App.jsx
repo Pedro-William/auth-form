@@ -1,3 +1,5 @@
+import AuthPage from './pages/AuthPage.jsx'
+
 export default function App() {
-  return <h1>Authentication Forms</h1>
+  return <AuthPage />
 }
