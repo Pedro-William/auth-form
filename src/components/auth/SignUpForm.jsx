@@ -6,14 +6,34 @@ import SocialLogin from './SocialLogin.jsx'
 
 export default function SignUpForm({ onSwitchForm }) {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' })
+  const [errors, setErrors] = useState({})
 
   function handleChange(event) {
     const { name, value } = event.target
     setFormData((previous) => ({ ...previous, [name]: value }))
+    setErrors((previous) => ({ ...previous, [name]: '' }))
+  }
+
+  function validateForm() {
+    const nextErrors = {}
+
+    if (!formData.name.trim()) nextErrors.name = 'Full name is required.'
+
+    if (!formData.email.trim()) nextErrors.email = 'Email is required.'
+    else if (!formData.email.includes('@') || !formData.email.includes('.')) {
+      nextErrors.email = 'Enter a valid email.'
+    }
+
+    if (!formData.password) nextErrors.password = 'Password is required.'
+    else if (formData.password.length < 6) nextErrors.password = 'Use at least 6 characters.'
+
+    setErrors(nextErrors)
+    return Object.keys(nextErrors).length === 0
   }
 
   function handleSubmit(event) {
     event.preventDefault()
+    if (!validateForm()) return
     window.alert('Cadastro demonstrativo realizado. Nenhum dado foi enviado.')
   }
 
@@ -24,7 +44,7 @@ export default function SignUpForm({ onSwitchForm }) {
         <p className="auth-subtitle">Join our community today</p>
       </header>
 
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form className="auth-form" noValidate onSubmit={handleSubmit}>
         <Input
           id="signup-name"
           name="name"
@@ -34,6 +54,7 @@ export default function SignUpForm({ onSwitchForm }) {
           autoComplete="name"
           value={formData.name}
           onChange={handleChange}
+          error={errors.name}
         />
         <Input
           id="signup-email"
@@ -44,6 +65,7 @@ export default function SignUpForm({ onSwitchForm }) {
           autoComplete="email"
           value={formData.email}
           onChange={handleChange}
+          error={errors.email}
         />
         <Input
           id="signup-password"
@@ -54,6 +76,7 @@ export default function SignUpForm({ onSwitchForm }) {
           autoComplete="new-password"
           value={formData.password}
           onChange={handleChange}
+          error={errors.password}
         />
         <Button type="submit">Create Account</Button>
       </form>

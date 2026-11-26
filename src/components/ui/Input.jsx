@@ -6,6 +6,7 @@ export default function Input({
   placeholder,
   value,
   onChange,
+  error,
   autoComplete,
 }) {
   return (
@@ -13,6 +14,7 @@ export default function Input({
       <label className="auth-label" htmlFor={id}>
         {label}
       </label>
+
       <input
         className="auth-input"
         id={id}
@@ -22,7 +24,15 @@ export default function Input({
         value={value}
         onChange={onChange}
         autoComplete={autoComplete}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? id + '-error' : undefined}
       />
+
+      {error && (
+        <p className="auth-error" id={id + '-error'}>
+          {error}
+        </p>
+      )}
     </div>
   )
 }
