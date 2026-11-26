@@ -1,7 +1,9 @@
+import SignUpForm from '../components/auth/SignUpForm.jsx'
+
 export default function AuthPage() {
   return (
-    <main>
-      <h1>Authentication</h1>
+    <main className="auth-page">
+      <SignUpForm />
     </main>
   )
 }
