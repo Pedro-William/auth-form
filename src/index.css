@@ -14,9 +14,14 @@
 }
 
 :root {
-  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: white;
   background: #000814;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -26,6 +31,7 @@
 html,
 body,
 #root {
+  min-width: 320px;
   min-height: 100%;
   margin: 0;
 }
@@ -33,83 +39,4 @@ body,
 button,
 input {
   font: inherit;
-}
-
-@layer components {
-  .auth-page {
-    @apply relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-950 p-4;
-  }
-
-  .auth-card {
-    @apply flex w-full max-w-[480px] flex-col gap-[18px] rounded-3xl border border-navy-800 bg-navy-900/70 px-[30px] pb-[30px] pt-[34px] shadow-[0_24px_48px_-8px_rgba(0,0,0,0.38)] backdrop-blur-[11px];
-  }
-
-  .auth-header {
-    @apply text-center;
-  }
-
-  .auth-title {
-    @apply text-[34px] font-extrabold leading-tight text-yellow-300;
-  }
-
-  .auth-subtitle {
-    @apply mt-2 text-sm text-auth-slate;
-  }
-
-  .auth-form {
-    @apply flex flex-col gap-[18px];
-  }
-
-  .auth-field {
-    @apply flex w-full flex-col gap-2;
-  }
-
-  .auth-label {
-    @apply text-[13px] font-medium text-white;
-  }
-
-  .auth-input {
-    @apply h-14 w-full rounded-xl border border-navy-800 bg-navy-900/80 px-4 text-[15px] text-white outline-none placeholder:text-auth-slate focus:border-yellow-400/60 focus:ring-2 focus:ring-yellow-400/25;
-  }
-
-  .auth-button {
-    @apply flex h-14 w-full cursor-pointer items-center justify-center rounded-xl bg-yellow-400 text-[15px] font-bold text-navy-950 transition hover:bg-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300 disabled:cursor-not-allowed disabled:opacity-60;
-  }
-
-  .auth-social-login {
-    @apply flex justify-center gap-[14px];
-  }
-
-  .auth-social-button {
-    @apply flex h-14 w-14 items-center justify-center rounded-[14px] border border-navy-800 bg-navy-900/80 text-[19px] font-bold text-yellow-400 transition hover:border-yellow-400/40 hover:bg-navy-800/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300;
-  }
-
-  .auth-divider {
-    @apply flex w-full items-center gap-3;
-  }
-
-  .auth-divider span:first-child,
-  .auth-divider span:last-child {
-    @apply h-px flex-1 bg-navy-800;
-  }
-
-  .auth-divider span:nth-child(2) {
-    @apply text-[11px] font-medium tracking-[.16em] text-auth-slate;
-  }
-
-  .auth-remember {
-    @apply flex items-center justify-between text-[12px] text-auth-slate;
-  }
-
-  .auth-error {
-    @apply -mt-1 text-xs text-auth-red;
-  }
-
-  .auth-footer {
-    @apply text-center text-[13px] text-auth-slate;
-  }
-
-  .auth-link {
-    @apply font-semibold text-yellow-400;
-  }
 }

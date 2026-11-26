@@ -8,11 +8,11 @@ export default function AuthPage() {
   const [isSignUp, setIsSignUp] = useState(true)
 
   return (
-    <main className="auth-page">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-950 p-4 py-24">
       <BackgroundEffects />
       <AuthBadge />
 
-      <span className="absolute right-5 top-[58px] z-20 text-xs font-bold text-auth-slate">
+      <span className="absolute right-5 top-[58px] z-20 text-xs font-bold text-auth-slate sm:right-[85px]">
         {isSignUp ? 'SIGN UP' : 'SIGN IN'}
       </span>
 
