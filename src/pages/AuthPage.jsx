@@ -5,7 +5,7 @@ import SignInForm from '../components/auth/SignInForm.jsx'
 import SignUpForm from '../components/auth/SignUpForm.jsx'
 
 export default function AuthPage() {
-  const [isSignUp] = useState(true)
+  const [isSignUp, setIsSignUp] = useState(true)
 
   return (
     <main className="auth-page">
@@ -17,7 +17,11 @@ export default function AuthPage() {
       </span>
 
       <div className="relative z-10">
-        {isSignUp ? <SignUpForm /> : <SignInForm />}
+        {isSignUp ? (
+          <SignUpForm onSwitchForm={() => setIsSignUp(false)} />
+        ) : (
+          <SignInForm onSwitchForm={() => setIsSignUp(true)} />
+        )}
       </div>
     </main>
   )

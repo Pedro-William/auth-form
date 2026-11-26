@@ -3,7 +3,7 @@ import Button from '../ui/Button.jsx'
 import AuthDivider from './AuthDivider.jsx'
 import SocialLogin from './SocialLogin.jsx'
 
-export default function SignInForm() {
+export default function SignInForm({ onSwitchForm }) {
   return (
     <section className="auth-card">
       <header className="auth-header">
@@ -33,7 +33,7 @@ export default function SignInForm() {
 
       <p className="auth-footer">
         Don't have an account?{' '}
-        <button className="auth-link" type="button">
+        <button className="auth-link" type="button" onClick={onSwitchForm}>
           Sign Up
         </button>
       </p>
