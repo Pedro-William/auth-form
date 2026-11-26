@@ -7,6 +7,7 @@ import SocialLogin from './SocialLogin.jsx'
 export default function SignUpForm({ onSwitchForm }) {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' })
   const [errors, setErrors] = useState({})
+  const [isLoading, setIsLoading] = useState(false)
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -31,10 +32,17 @@ export default function SignUpForm({ onSwitchForm }) {
     return Object.keys(nextErrors).length === 0
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     if (!validateForm()) return
-    window.alert('Cadastro demonstrativo realizado. Nenhum dado foi enviado.')
+
+    setIsLoading(true)
+    try {
+      await new Promise((resolve) => window.setTimeout(resolve, 900))
+      window.alert('Cadastro demonstrativo realizado. Nenhum dado foi enviado.')
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -78,7 +86,9 @@ export default function SignUpForm({ onSwitchForm }) {
           onChange={handleChange}
           error={errors.password}
         />
-        <Button type="submit">Create Account</Button>
+        <Button type="submit" disabled={isLoading}>
+          {isLoading ? 'Creating account...' : 'Create Account'}
+        </Button>
       </form>
 
       <AuthDivider />
