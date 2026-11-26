@@ -12,6 +12,11 @@ export default function SignUpForm({ onSwitchForm }) {
     setFormData((previous) => ({ ...previous, [name]: value }))
   }
 
+  function handleSubmit(event) {
+    event.preventDefault()
+    window.alert('Cadastro demonstrativo realizado. Nenhum dado foi enviado.')
+  }
+
   return (
     <section className="auth-card">
       <header className="auth-header">
@@ -19,13 +24,14 @@ export default function SignUpForm({ onSwitchForm }) {
         <p className="auth-subtitle">Join our community today</p>
       </header>
 
-      <form className="auth-form" onSubmit={(event) => event.preventDefault()}>
+      <form className="auth-form" onSubmit={handleSubmit}>
         <Input
           id="signup-name"
           name="name"
           label="Full Name"
           type="text"
           placeholder="Your full name"
+          autoComplete="name"
           value={formData.name}
           onChange={handleChange}
         />
@@ -35,6 +41,7 @@ export default function SignUpForm({ onSwitchForm }) {
           label="Email Address"
           type="email"
           placeholder="you@example.com"
+          autoComplete="email"
           value={formData.email}
           onChange={handleChange}
         />
@@ -44,10 +51,11 @@ export default function SignUpForm({ onSwitchForm }) {
           label="Password"
           type="password"
           placeholder="••••••••"
+          autoComplete="new-password"
           value={formData.password}
           onChange={handleChange}
         />
-        <Button>Create Account</Button>
+        <Button type="submit">Create Account</Button>
       </form>
 
       <AuthDivider />

@@ -1,4 +1,13 @@
-export default function Input({ id, label, type = 'text', name, placeholder, value, onChange }) {
+export default function Input({
+  id,
+  label,
+  type = 'text',
+  name,
+  placeholder,
+  value,
+  onChange,
+  autoComplete,
+}) {
   return (
     <div className="auth-field">
       <label className="auth-label" htmlFor={id}>
@@ -12,6 +21,7 @@ export default function Input({ id, label, type = 'text', name, placeholder, val
         placeholder={placeholder}
         value={value}
         onChange={onChange}
+        autoComplete={autoComplete}
       />
     </div>
   )

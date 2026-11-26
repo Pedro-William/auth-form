@@ -1,6 +1,6 @@
-export default function Button({ children }) {
+export default function Button({ children, type = 'button' }) {
   return (
-    <button className="auth-button" type="button">
+    <button className="auth-button" type={type}>
       {children}
     </button>
   )
