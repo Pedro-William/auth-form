@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+@theme {
+  --color-navy-950: #000814;
+  --color-navy-900: #001d3d;
+  --color-navy-800: #003566;
+
+  --color-yellow-500: #ffc300;
+  --color-yellow-400: #ffd60a;
+  --color-yellow-300: #ffe345;
+
+  --color-auth-slate: #aab8d0;
+  --color-auth-red: #f87171;
+}
+
 :root {
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: white;
